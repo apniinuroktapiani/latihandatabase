@@ -18,12 +18,12 @@ import {
 
 // menambah konfigurasi 
 const firebaseConfig = {
-  apiKey: "AIzaSyBMSsNz6Dgss5vr8vlPbDdKgwOIn3dMBik",
-  authDomain: "insancemerlang2025.firebaseapp.com",
-  projectId: "insancemerlang2025",
-  storageBucket: "insancemerlang2025.firebasestorage.app",
-  messagingSenderId: "900746896855",
-  appId: "1:900746896855:web:20cfd37822398ef034d792"
+  apiKey: "AIzaSyAP0Wo9ThNlCuYf3p-QpXheQef35JpSxmw",
+  authDomain: "insancemerlang-afa84.firebaseapp.com",
+  projectId: "insancemerlang-afa84",
+  storageBucket: "insancemerlang-afa84.firebasestorage.app",
+  messagingSenderId: "1023394217783",
+  appId: "1:1023394217783:web:2e5a5d0957d8ec35b5a4b2"
 };
 
 
@@ -66,10 +66,30 @@ let hasilKueri = []
 // loop culplikan kueri, simpan ke variabel hasil kueri
 cuplikanKueri.forEach((dokumen) => {
   hasilKueri.push({
-    nama: dokumen.data().nama,
+    id: dokumen.id,
+    nama: dokumen.data().nama, 
     kelas: dokumen.data().kelas 
   })
 })
 // kembalikan nilai daftar sisqa ke pemanggil fungsi 
 return hasilKueri
+}
+
+//fungsi untuk menghapus data siswa berdasarkan id data nya 
+export async function hapusSiswa(id) {
+    //hapus data siswa 
+    await deleteDoc(doc(db, "siswa", id))
+}
+
+// fungsi untuk mengubah data siswa berdasarkan id data nya
+
+export async function ubahSiswa(id, namapengganti, kelaspengganti) {
+  //ubah data siswa
+  await updateDoc(
+      doc(db, "siswa", id), 
+      {
+        nama: namapengganti, 
+        kelas: kelaspengganti
+      }
+  )
 }
